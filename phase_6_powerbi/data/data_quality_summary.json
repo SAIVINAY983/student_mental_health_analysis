@@ -1,0 +1,10 @@
+{
+  "raw_records": 101,
+  "student_records": 101,
+  "response_records": 101,
+  "missing_age": 1,
+  "standardized_courses": 37,
+  "cgpa_bands_count": 5,
+  "orphan_students": 0,
+  "orphan_responses": 0
+}

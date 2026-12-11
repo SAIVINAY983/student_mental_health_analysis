@@ -56,7 +56,7 @@ For full schema details, see [database_design.md](documentation/database_design.
 | **Phase 3** | Full-stack React + Express + `mysql2` read-only analytics dashboard | **COMPLETED** |
 | **Phase 4** | Risk classification view (`vw_student_risk_classification`), window functions, `idx_courses_discipline`, 3 stored procedures | **COMPLETED** |
 | **Phase 5** | Read-only Data Quality & Validation suite (`6` scripts, all `PASS` / `PASS_WITH_NOTES`) | **COMPLETED** |
-| **Phase 6** | Interactive dashboard module (`phase_6_powerbi/` Streamlit + Plotly app; runtime testing pending local Python run) | **CODE READY** |
+| **Phase 6** | Streamlit + Plotly dashboard (`phase_6_powerbi/app.py`) with anonymized aggregated snapshot for Streamlit Community Cloud | **DEPLOYMENT READY** *(pending live deploy)* |
 | **Phase 7** | Deployment readiness, security audit & GitHub portfolio docs | **COMPLETED** |
 
 ---

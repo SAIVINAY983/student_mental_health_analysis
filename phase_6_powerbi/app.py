@@ -1,18 +1,29 @@
 """
-Phase 6: Student Mental Health Analytics Dashboard (Streamlit + Plotly + MySQL)
-Connects read-only to student_mental_health_db using mysql-connector-python.
+Phase 6: Student Mental Health Analytics Dashboard (Streamlit + Plotly)
+Supports two modes:
+  1. Public Cloud Mode (default on Streamlit Community Cloud):
+     Reads anonymized, pre-aggregated cohort data from data/aggregated_cohorts.csv
+     and data/data_quality_summary.json (no local MySQL connection or credentials).
+  2. Local MySQL Mode (when DB_USER and DB_PASSWORD are set in .env):
+     Queries student_mental_health_db read-only via mysql-connector-python.
+
 Preserves student anonymity (no student_id displayed) and presents descriptive
 associations only (n = 101 survey respondents, not for clinical diagnosis).
 """
 
+import json
 import os
-import mysql.connector
+from pathlib import Path
+
 import pandas as pd
 import plotly.express as px
 import streamlit as st
 from dotenv import load_dotenv
 
 load_dotenv()
+
+BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR / "data"
 
 st.set_page_config(
     page_title="Student Mental Health Analytics",
@@ -21,71 +32,87 @@ st.set_page_config(
 )
 
 
-def get_connection():
-    """Creates a read-only MySQL connection from environment variables."""
-    user = os.getenv("DB_USER")
-    password = os.getenv("DB_PASSWORD")
-    if not user or not password:
-        raise ValueError(
-            "Missing DB_USER or DB_PASSWORD. Copy .env.example to .env and set read-only MySQL credentials."
-        )
+def is_mysql_configured() -> bool:
+    return bool(os.getenv("DB_USER") and os.getenv("DB_PASSWORD"))
+
+
+def get_mysql_connection():
+    import mysql.connector
+
     return mysql.connector.connect(
         host=os.getenv("DB_HOST", "127.0.0.1"),
         port=int(os.getenv("DB_PORT", "3306")),
         database=os.getenv("DB_NAME", "student_mental_health_db"),
-        user=user,
-        password=password,
+        user=os.getenv("DB_USER"),
+        password=os.getenv("DB_PASSWORD"),
     )
 
 
 @st.cache_data(ttl=300)
 def load_survey_data():
-    """Loads anonymized survey profile and risk classification via existing MySQL view."""
-    conn = get_connection()
-    try:
-        profile_query = """
-            SELECT
-                gender,
-                age,
-                marital_status,
-                course_name,
-                discipline_group,
-                study_year,
-                cgpa_range,
-                band_order,
-                has_depression,
-                has_anxiety,
-                has_panic_attack,
-                sought_specialist_treatment,
-                indicator_burden_score,
-                risk_category
-            FROM vw_student_risk_classification
-        """
-        df = pd.read_sql(profile_query, conn)
+    """Loads anonymized survey cohort data from MySQL (if configured) or aggregated CSV."""
+    if is_mysql_configured():
+        conn = get_mysql_connection()
+        try:
+            profile_query = """
+                SELECT
+                    gender,
+                    marital_status,
+                    course_name,
+                    discipline_group,
+                    study_year,
+                    cgpa_range,
+                    band_order,
+                    has_depression,
+                    has_anxiety,
+                    has_panic_attack,
+                    sought_specialist_treatment,
+                    indicator_burden_score,
+                    risk_category,
+                    COUNT(*) AS student_count
+                FROM vw_student_risk_classification
+                GROUP BY
+                    gender, marital_status, course_name, discipline_group,
+                    study_year, cgpa_range, band_order, has_depression,
+                    has_anxiety, has_panic_attack, sought_specialist_treatment,
+                    indicator_burden_score, risk_category
+            """
+            df = pd.read_sql(profile_query, conn)
+            dq_query = """
+                SELECT
+                    (SELECT COUNT(*) FROM raw_survey_responses) AS raw_records,
+                    (SELECT COUNT(*) FROM students) AS student_records,
+                    (SELECT COUNT(*) FROM mental_health_responses) AS response_records,
+                    (SELECT COUNT(*) FROM students WHERE age IS NULL) AS missing_age,
+                    (SELECT COUNT(*) FROM courses) AS standardized_courses,
+                    (SELECT COUNT(*) FROM cgpa_bands) AS cgpa_bands_count,
+                    (SELECT COUNT(*) FROM students s
+                     LEFT JOIN mental_health_responses m ON s.student_id = m.student_id
+                     WHERE m.student_id IS NULL) AS orphan_students,
+                    (SELECT COUNT(*) FROM mental_health_responses m
+                     LEFT JOIN students s ON m.student_id = s.student_id
+                     WHERE s.student_id IS NULL) AS orphan_responses
+            """
+            dq_df = pd.read_sql(dq_query, conn)
+            return df, dq_df.iloc[0].to_dict(), "MySQL 8.0 (Read-Only)"
+        finally:
+            conn.close()
 
-        dq_query = """
-            SELECT
-                (SELECT COUNT(*) FROM raw_survey_responses) AS raw_records,
-                (SELECT COUNT(*) FROM students) AS student_records,
-                (SELECT COUNT(*) FROM mental_health_responses) AS response_records,
-                (SELECT COUNT(*) FROM students WHERE age IS NULL) AS missing_age,
-                (SELECT COUNT(*) FROM courses) AS standardized_courses,
-                (SELECT COUNT(*) FROM cgpa_bands) AS cgpa_bands_count,
-                (SELECT COUNT(*) FROM students s
-                 LEFT JOIN mental_health_responses m ON s.student_id = m.student_id
-                 WHERE m.student_id IS NULL) AS orphan_students,
-                (SELECT COUNT(*) FROM mental_health_responses m
-                 LEFT JOIN students s ON m.student_id = s.student_id
-                 WHERE s.student_id IS NULL) AS orphan_responses
-        """
-        dq_df = pd.read_sql(dq_query, conn)
-        return df, dq_df.iloc[0].to_dict()
-    finally:
-        conn.close()
+    df = pd.read_csv(DATA_DIR / "aggregated_cohorts.csv")
+    with open(DATA_DIR / "data_quality_summary.json", "r", encoding="utf-8") as f:
+        dq = json.load(f)
+    return df, dq, "Anonymized Aggregated Snapshot (Verified MySQL 8.0.46)"
+
+
+def expand_weighted_df(df: pd.DataFrame) -> pd.DataFrame:
+    """Expands aggregated cohort counts in memory for exact weighted aggregations."""
+    if df.empty:
+        return df
+    return df.loc[df.index.repeat(df["student_count"].astype(int))].reset_index(drop=True)
 
 
 def apply_sidebar_filters(df: pd.DataFrame) -> pd.DataFrame:
-    """Applies interactive sidebar filters and returns the filtered DataFrame."""
+    """Applies interactive sidebar filters and returns the weighted DataFrame."""
     st.sidebar.subheader("Cohort Filters")
 
     genders = sorted(df["gender"].dropna().unique().tolist())
@@ -113,7 +140,7 @@ def apply_sidebar_filters(df: pd.DataFrame) -> pd.DataFrame:
         & df["cgpa_range"].isin(selected_cgpa)
         & df["discipline_group"].isin(selected_disciplines)
     ]
-    return filtered
+    return expand_weighted_df(filtered)
 
 
 def render_overview(df: pd.DataFrame):
@@ -159,9 +186,7 @@ def render_overview(df: pd.DataFrame):
         )
         st.plotly_chart(fig2, use_container_width=True)
 
-    top_courses = (
-        df["course_name"].value_counts().head(10).reset_index()
-    )
+    top_courses = df["course_name"].value_counts().head(10).reset_index()
     top_courses.columns = ["Course", "Students"]
     fig3 = px.bar(
         top_courses,
@@ -176,7 +201,6 @@ def render_overview(df: pd.DataFrame):
 
 def render_mental_health(df: pd.DataFrame):
     st.header("Mental Health Analysis")
-    total = len(df)
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Depression", f"{int(df['has_depression'].sum())} ({100 * df['has_depression'].mean():.2f}%)")
     c2.metric("Anxiety", f"{int(df['has_anxiety'].sum())} ({100 * df['has_anxiety'].mean():.2f}%)")
@@ -260,10 +284,14 @@ def render_academic(df: pd.DataFrame):
         st.plotly_chart(fig2, use_container_width=True)
 
     with col2:
-        disc_df = df.groupby("discipline_group", as_index=False).agg(
-            students=("has_depression", "count"),
-            depression_pct=("has_depression", lambda s: round(100 * s.mean(), 2)),
-        ).sort_values("students", ascending=True)
+        disc_df = (
+            df.groupby("discipline_group", as_index=False)
+            .agg(
+                students=("has_depression", "count"),
+                depression_pct=("has_depression", lambda s: round(100 * s.mean(), 2)),
+            )
+            .sort_values("students", ascending=True)
+        )
         fig3 = px.bar(
             disc_df,
             x="students",
@@ -281,12 +309,9 @@ def render_risk(df: pd.DataFrame):
         "from `vw_student_risk_classification`. This is a descriptive grouping only—not a medical diagnosis."
     )
     order = ["Low", "Medium", "High"]
-    risk_df = (
-        df.groupby("risk_category", as_index=False)
-        .agg(
-            students=("risk_category", "count"),
-            treated=("sought_specialist_treatment", "sum"),
-        )
+    risk_df = df.groupby("risk_category", as_index=False).agg(
+        students=("risk_category", "count"),
+        treated=("sought_specialist_treatment", "sum"),
     )
     risk_df["risk_category"] = pd.Categorical(risk_df["risk_category"], categories=order, ordered=True)
     risk_df = risk_df.sort_values("risk_category")
@@ -339,7 +364,7 @@ def render_data_quality(dq: dict):
 
 
 def main():
-    st.title("Student Mental Health Analysis — MySQL Analytics Dashboard")
+    st.title("Student Mental Health Analysis — Interactive Analytics Dashboard")
     st.caption(
         "Dataset Scope: n = 101 survey respondents from student_mental_health_db. "
         "Descriptive associations only; not for medical diagnosis or causal claims. "
@@ -347,10 +372,12 @@ def main():
     )
 
     try:
-        df, dq = load_survey_data()
+        df, dq, source_mode = load_survey_data()
     except Exception as exc:
-        st.error(f"Database connection error: {exc}")
+        st.error(f"Data source error: {exc}")
         st.stop()
+
+    st.sidebar.caption(f"Data Source: {source_mode}")
 
     page = st.sidebar.radio(
         "Navigation",

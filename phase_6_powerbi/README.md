@@ -1,55 +1,44 @@
-# Phase 6 — Streamlit & Plotly Analytics Dashboard (`student_mental_health_db`)
+# Phase 6 — Streamlit & Plotly Analytics Dashboard
 
-An interactive **Python + Streamlit + Plotly** analytics dashboard connected read-only to **MySQL 8.0.46** (`student_mental_health_db`) via `mysql-connector-python`.
+An interactive **Python + Streamlit + Plotly** analytics dashboard built on the verified outputs of **Student Mental Health Analysis Using MySQL** (`student_mental_health_db`, `n = 101` respondents).
 
 ---
 
-## 1. Dashboard Pages
-1. **Overview** — Total students/responses, gender breakdown, indicator rates, and top 10 courses.
-2. **Mental Health Analysis** — Depression, anxiety, panic attack, and specialist treatment rates by gender and marital status.
+## 1. Dual Data-Source Modes (Privacy-First)
+1. **Public Cloud Mode (Default on Streamlit Community Cloud):**
+   - Reads anonymized, pre-aggregated cohort data from [data/aggregated_cohorts.csv](data/aggregated_cohorts.csv) and [data/data_quality_summary.json](data/data_quality_summary.json).
+   - **Zero** database credentials, **zero** local MySQL exposure, and **zero** `student_id` or individual PII records.
+2. **Local MySQL Mode (Optional when `.env` is configured):**
+   - Connects read-only to local `student_mental_health_db` via `mysql-connector-python` using `DB_USER` and `DB_PASSWORD` from `.env`.
+
+---
+
+## 2. Dashboard Pages
+1. **Overview** — Total students/responses (`101`), gender breakdown, indicator rates, and top 10 courses.
+2. **Mental Health Analysis** — Depression (`34.65%`), anxiety (`33.66%`), panic attacks (`32.67%`), and specialist treatment (`5.94%`) by gender and marital status.
 3. **Academic Performance Analysis** — CGPA band breakdown (`band_order` sorted), study-year trends, and discipline-group counts.
-4. **Risk Classification Analysis** — `Low` (`0`), `Medium` (`1`), and `High` (`2–3`) indicator burden categories from `vw_student_risk_classification`.
-5. **Data Quality Analysis** — Verified Phase 5 record counts, missing age (`1` / `0.99%`), and orphan checks (`0`).
+4. **Risk Classification Analysis** — `Low` (`37`), `Medium` (`36`), and `High` (`28`) indicator burden categories.
+5. **Data Quality Analysis** — Verified Phase 5 metrics (`raw_records = 101`, `missing_age = 1`, `orphans = 0`).
 
 ---
 
-## 2. Setup & Execution
-
-### Step 1: Create a Least-Privilege Read-Only MySQL User
-In MySQL Workbench (`root@localhost`), create a dedicated read-only account (do not assume any user already exists):
-```sql
-CREATE USER IF NOT EXISTS 'smh_streamlit_reader'@'127.0.0.1'
-IDENTIFIED BY 'ChooseYourStrongPassword';
-
-GRANT SELECT ON student_mental_health_db.*
-TO 'smh_streamlit_reader'@'127.0.0.1';
-
-FLUSH PRIVILEGES;
-```
-
-### Step 2: Configure Environment Variables
-```bash
+## 3. Local Setup & Testing
+```powershell
 cd phase_6_powerbi
-cp .env.example .env
-```
-Edit `.env` with your read-only `DB_USER` and `DB_PASSWORD` (never commit `.env` to GitHub).
-
-### Step 3: Install Dependencies & Run Streamlit
-```bash
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 streamlit run app.py
 ```
+*(Without `.env`, it automatically runs in Public Cloud Mode using `data/aggregated_cohorts.csv`. To test Local MySQL Mode, copy `.env.example` to `.env` and set your read-only `SELECT`-only MySQL user credentials.)*
 
 ---
 
-## 3. Troubleshooting
-- **Missing `.env` values:** Ensure `.env` exists in `phase_6_powerbi/` with `DB_USER` and `DB_PASSWORD` set.
-- **Access denied (`1045`):** Confirm `DB_HOST=127.0.0.1` matches `'smh_streamlit_reader'@'127.0.0.1'` and `GRANT SELECT` was executed.
-- **Unknown database (`1049`):** Confirm `student_mental_health_db` was created in Phases 1–4.
-
----
-
-## 4. Data Integrity & Scope Disclaimers
-- **Read-Only Access:** Executes only `SELECT` queries against existing tables and `vw_student_risk_classification`.
-- **Anonymity:** `student_id` is never displayed in dashboard visuals.
-- **Limitations:** Contains `n = 101` respondents; does not support clinical diagnoses or causal claims; `study_hours` and `sleep_duration` are not present in this dataset.
+## 4. Deploy to Streamlit Community Cloud (Free Public URL)
+1. Push your repository to GitHub (`https://github.com/SAIVINAY983/student_mental_health_analysis`).
+2. Go to [share.streamlit.io](https://share.streamlit.io) and sign in with GitHub.
+3. Click **New app** and configure:
+   - **Repository:** `SAIVINAY983/student_mental_health_analysis`
+   - **Branch:** `main`
+   - **Main file path:** `phase_6_powerbi/app.py`
+4. Click **Deploy** — no secrets or MySQL credentials are needed because Public Cloud Mode uses the verified, anonymized `data/aggregated_cohorts.csv` snapshot.

@@ -1,0 +1,96 @@
+gender,marital_status,course_name,discipline_group,study_year,cgpa_range,band_order,has_depression,has_anxiety,has_panic_attack,sought_specialist_treatment,indicator_burden_score,risk_category,student_count
+"Male","Single","BIT","Computing & IT",1,"0 - 1.99",1,0,0,0,0,0,"Low",1
+"Male","Single","Biomedical Science","Health & Life Sciences",1,"0 - 1.99",1,0,0,0,0,0,"Low",1
+"Female","Single","Biotechnology","Health & Life Sciences",3,"0 - 1.99",1,0,0,0,0,0,"Low",1
+"Female","Single","Fiqh","Islamic Studies",3,"0 - 1.99",1,0,0,1,0,1,"Medium",1
+"Female","Single","Engineering","Engineering",1,"2.00 - 2.49",2,0,0,0,0,0,"Low",1
+"Male","Single","Engineering","Engineering",2,"2.00 - 2.49",2,0,0,1,0,1,"Medium",1
+"Female","Single","BIT","Computing & IT",1,"2.50 - 2.99",3,1,1,1,0,3,"High",1
+"Female","Married","ALA","Languages & Literature",1,"2.50 - 2.99",3,1,0,1,1,2,"High",1
+"Female","Single","Human Resources","Business & Economics",2,"2.50 - 2.99",3,0,0,0,0,0,"Low",1
+"Female","Married","Engineering","Engineering",2,"2.50 - 2.99",3,1,0,1,1,2,"High",1
+"Female","Single","BCS","Computing & IT",1,"3.00 - 3.49",4,1,0,0,0,1,"Medium",1
+"Male","Single","BCS","Computing & IT",1,"3.00 - 3.49",4,0,0,0,0,0,"Low",1
+"Female","Single","BIT","Computing & IT",1,"3.00 - 3.49",4,1,1,1,0,3,"High",1
+"Male","Single","BIT","Computing & IT",1,"3.00 - 3.49",4,1,1,1,0,3,"High",1
+"Male","Single","BIT","Computing & IT",1,"3.00 - 3.49",4,0,1,0,0,1,"Medium",1
+"Female","Single","Engineering","Engineering",1,"3.00 - 3.49",4,1,0,1,0,2,"High",1
+"Female","Single","Engineering","Engineering",1,"3.00 - 3.49",4,0,0,0,0,0,"Low",1
+"Female","Single","Engineering","Engineering",1,"3.00 - 3.49",4,1,0,0,0,1,"Medium",1
+"Female","Single","Engineering","Engineering",1,"3.00 - 3.49",4,1,1,0,0,2,"High",1
+"Male","Single","Engineering","Engineering",1,"3.00 - 3.49",4,0,0,0,0,0,"Low",1
+"Female","Single","Engineering","Engineering",1,"3.00 - 3.49",4,0,0,1,0,1,"Medium",1
+"Female","Single","Biomedical Science","Health & Life Sciences",1,"3.00 - 3.49",4,0,0,0,0,0,"Low",1
+"Male","Single","Radiography","Health & Life Sciences",1,"3.00 - 3.49",4,0,0,0,0,0,"Low",1
+"Female","Single","BENL","Languages & Literature",1,"3.00 - 3.49",4,0,0,0,0,0,"Low",1
+"Female","Single","BENL","Languages & Literature",1,"3.00 - 3.49",4,1,0,0,0,1,"Medium",1
+"Female","Single","Business Administration","Business & Economics",2,"3.00 - 3.49",4,0,0,0,0,0,"Low",1
+"Male","Single","BCS","Computing & IT",2,"3.00 - 3.49",4,0,0,0,0,0,"Low",1
+"Male","Single","BCS","Computing & IT",2,"3.00 - 3.49",4,1,0,0,0,1,"Medium",1
+"Male","Married","Engineering","Engineering",2,"3.00 - 3.49",4,1,1,0,0,2,"High",1
+"Male","Single","Engineering","Engineering",2,"3.00 - 3.49",4,1,1,0,0,2,"High",1
+"Female","Single","KOE","Engineering",2,"3.00 - 3.49",4,0,0,0,0,0,"Low",1
+"Female","Married","KOE","Engineering",2,"3.00 - 3.49",4,1,0,0,0,1,"Medium",1
+"Male","Single","KOE","Engineering",2,"3.00 - 3.49",4,0,1,0,0,1,"Medium",1
+"Male","Single","Biomedical Science","Health & Life Sciences",2,"3.00 - 3.49",4,0,0,0,0,0,"Low",1
+"Male","Single","Islamic Education","Islamic Studies",2,"3.00 - 3.49",4,0,1,0,0,1,"Medium",1
+"Female","Single","Pendidikan Islam","Islamic Studies",2,"3.00 - 3.49",4,0,0,0,0,0,"Low",1
+"Female","Single","Usuluddin","Islamic Studies",2,"3.00 - 3.49",4,1,0,0,0,1,"Medium",1
+"Female","Single","Human Sciences","Social Sciences & Humanities",2,"3.00 - 3.49",4,0,0,1,0,1,"Medium",1
+"Female","Single","Accounting","Business & Economics",3,"3.00 - 3.49",4,0,0,0,0,0,"Low",1
+"Female","Single","BIT","Computing & IT",3,"3.00 - 3.49",4,0,1,0,0,1,"Medium",1
+"Female","Married","BIT","Computing & IT",3,"3.00 - 3.49",4,1,0,0,0,1,"Medium",1
+"Female","Single","IT","Computing & IT",3,"3.00 - 3.49",4,0,0,1,0,1,"Medium",1
+"Female","Married","KOE","Engineering",3,"3.00 - 3.49",4,1,1,1,0,3,"High",1
+"Female","Single","KOE","Engineering",3,"3.00 - 3.49",4,0,1,0,0,1,"Medium",1
+"Female","Single","Biomedical Science","Health & Life Sciences",3,"3.00 - 3.49",4,0,0,0,0,0,"Low",1
+"Female","Single","Fiqh Fatwa","Islamic Studies",3,"3.00 - 3.49",4,0,0,0,0,0,"Low",1
+"Female","Single","BENL","Languages & Literature",3,"3.00 - 3.49",4,1,1,0,0,2,"High",1
+"Female","Married","Law","Law",3,"3.00 - 3.49",4,1,0,0,0,1,"Medium",1
+"Female","Single","Law","Law",3,"3.00 - 3.49",4,1,1,0,0,2,"High",1
+"Male","Married","MHSC","Social Sciences & Humanities",3,"3.00 - 3.49",4,1,0,1,0,2,"High",1
+"Female","Married","ENM","Business & Economics",4,"3.00 - 3.49",4,1,1,1,0,3,"High",1
+"Female","Single","Kop","Health & Life Sciences",4,"3.00 - 3.49",4,0,1,0,0,1,"Medium",1
+"Male","Single","Mathematics","Natural Sciences",4,"3.00 - 3.49",4,0,0,0,0,0,"Low",1
+"Female","Single","Banking Studies","Business & Economics",1,"3.50 - 4.00",5,0,0,0,0,0,"Low",1
+"Female","Single","Economics","Business & Economics",1,"3.50 - 4.00",5,1,1,0,0,2,"High",1
+"Female","Single","BCS","Computing & IT",1,"3.50 - 4.00",5,1,0,1,1,2,"High",1
+"Female","Single","BCS","Computing & IT",1,"3.50 - 4.00",5,0,0,0,0,0,"Low",3
+"Female","Single","BCS","Computing & IT",1,"3.50 - 4.00",5,0,1,0,0,1,"Medium",2
+"Male","Single","BCS","Computing & IT",1,"3.50 - 4.00",5,0,0,1,0,1,"Medium",1
+"Male","Single","BCS","Computing & IT",1,"3.50 - 4.00",5,0,1,1,0,2,"High",1
+"Female","Single","CTS","Computing & IT",1,"3.50 - 4.00",5,0,0,1,0,1,"Medium",1
+"Female","Single","Engineering","Engineering",1,"3.50 - 4.00",5,0,0,1,0,1,"Medium",1
+"Female","Single","Engineering","Engineering",1,"3.50 - 4.00",5,0,0,0,0,0,"Low",2
+"Female","Single","Engineering","Engineering",1,"3.50 - 4.00",5,0,1,0,0,1,"Medium",1
+"Female","Single","KOE","Engineering",1,"3.50 - 4.00",5,0,1,1,0,2,"High",1
+"Female","Single","Islamic Education","Islamic Studies",1,"3.50 - 4.00",5,0,0,0,0,0,"Low",1
+"Male","Single","KIRKHS","Islamic Studies",1,"3.50 - 4.00",5,0,1,1,0,2,"High",1
+"Female","Single","KIRKHS","Islamic Studies",1,"3.50 - 4.00",5,0,0,0,0,0,"Low",1
+"Female","Single","Malcom","Social Sciences & Humanities",1,"3.50 - 4.00",5,1,0,0,0,1,"Medium",1
+"Female","Single","Psychology","Social Sciences & Humanities",1,"3.50 - 4.00",5,0,0,0,0,0,"Low",1
+"Female","Single","Psychology","Social Sciences & Humanities",1,"3.50 - 4.00",5,1,1,1,0,3,"High",1
+"Female","Single","Psychology","Social Sciences & Humanities",1,"3.50 - 4.00",5,1,1,0,1,2,"High",1
+"Female","Single","KENMS","Business & Economics",2,"3.50 - 4.00",5,0,1,0,0,1,"Medium",1
+"Female","Single","BCS","Computing & IT",2,"3.50 - 4.00",5,0,1,0,0,1,"Medium",1
+"Male","Married","BCS","Computing & IT",2,"3.50 - 4.00",5,1,1,0,1,2,"High",1
+"Female","Single","BIT","Computing & IT",2,"3.50 - 4.00",5,0,1,0,0,1,"Medium",1
+"Male","Single","TAASL","Education & Languages",2,"3.50 - 4.00",5,0,0,1,0,1,"Medium",1
+"Male","Single","Engineering","Engineering",2,"3.50 - 4.00",5,0,0,1,0,1,"Medium",1
+"Female","Single","Diploma Nursing","Health & Life Sciences",2,"3.50 - 4.00",5,0,0,0,0,0,"Low",1
+"Female","Married","Marine Science","Health & Life Sciences",2,"3.50 - 4.00",5,1,1,1,0,3,"High",1
+"Female","Married","Pendidikan Islam","Islamic Studies",2,"3.50 - 4.00",5,1,0,1,0,2,"High",1
+"Female","Married","Communication","Social Sciences & Humanities",2,"3.50 - 4.00",5,1,1,1,0,3,"High",1
+"Female","Single","BCS","Computing & IT",3,"3.50 - 4.00",5,0,0,1,0,1,"Medium",1
+"Female","Single","BCS","Computing & IT",3,"3.50 - 4.00",5,1,1,1,0,3,"High",1
+"Male","Single","BCS","Computing & IT",3,"3.50 - 4.00",5,0,0,0,0,0,"Low",1
+"Female","Married","BIT","Computing & IT",3,"3.50 - 4.00",5,1,1,1,1,3,"High",1
+"Male","Single","BIT","Computing & IT",3,"3.50 - 4.00",5,0,1,0,0,1,"Medium",1
+"Female","Single","Diploma TESL","Education & Languages",3,"3.50 - 4.00",5,0,0,1,0,1,"Medium",1
+"Female","Married","Engineering","Engineering",3,"3.50 - 4.00",5,1,0,0,0,1,"Medium",1
+"Female","Married","Nursing","Health & Life Sciences",3,"3.50 - 4.00",5,1,0,1,0,2,"High",1
+"Male","Single","KIRKHS","Islamic Studies",3,"3.50 - 4.00",5,0,0,0,0,0,"Low",1
+"Female","Single","Law","Law",3,"3.50 - 4.00",5,0,0,1,0,1,"Medium",1
+"Female","Single","BCS","Computing & IT",4,"3.50 - 4.00",5,0,0,0,0,0,"Low",1
+"Female","Single","Engineering","Engineering",4,"3.50 - 4.00",5,0,0,0,0,0,"Low",3
+"Female","Single","Pendidikan Islam","Islamic Studies",4,"3.50 - 4.00",5,0,0,0,0,0,"Low",1

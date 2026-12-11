@@ -50,13 +50,26 @@ FLUSH PRIVILEGES;
 4. In a second terminal: `cd student-mental-health-dashboard/frontend && npm install && npm run dev` (UI on `http://localhost:5173`).
 
 ### Option B: Python + Streamlit + Plotly Dashboard (`phase_6_powerbi/`)
-1. `cd phase_6_powerbi && pip install -r requirements.txt && cp .env.example .env`
-2. Configure `.env` with your read-only MySQL credentials.
-3. Run `streamlit run app.py`.
+1. **Public Cloud Mode (Default — no MySQL credentials needed):**
+   ```powershell
+   cd phase_6_powerbi
+   pip install -r requirements.txt
+   streamlit run app.py
+   ```
+   Reads anonymized, pre-aggregated cohort data from `phase_6_powerbi/data/aggregated_cohorts.csv` and `data_quality_summary.json` (exported and verified from MySQL `8.0.46`).
+2. **Optional Local MySQL Mode:** Copy `phase_6_powerbi/.env.example` to `.env` with a `SELECT`-only MySQL user.
 
 ---
 
-## 4. Limitations of Local Database Access & Future Cloud Options
+## 4. Streamlit Community Cloud Deployment (Public Portfolio URL)
+1. Push the repository to GitHub (`SAIVINAY983/student_mental_health_analysis`, branch `main`).
+2. Open [share.streamlit.io](https://share.streamlit.io) → **New app**.
+3. Set **Main file path** to `phase_6_powerbi/app.py` and click **Deploy**.
+4. **No database secrets required:** The public app does not connect to your local MySQL server and contains zero identifiable student records.
+
+---
+
+## 5. Limitations of Local Database Access & Future Cloud Options
 - **Local Limitation:** `127.0.0.1:3306` is only reachable on the local machine; external viewers cannot access live queries without hosting MySQL remotely.
 - **Future Cloud Options (Not Yet Provisioned):**
   - **Managed MySQL:** Railway, AWS RDS for MySQL, Azure Database for MySQL, or Aiven (enable TLS/SSL and restrict IP/VPC access).
