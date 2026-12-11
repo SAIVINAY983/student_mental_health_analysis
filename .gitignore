@@ -1,0 +1,23 @@
+# OS & System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE & Editor Settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# MySQL Workbench & Database Logs / Backups
+*.bak
+*.log
+*.err
+*.sql~
+*.mwb.bak
+
+# Environment & Local Credentials (never commit secrets)
+.env
+.env.local
+*.cnf
+my.ini
