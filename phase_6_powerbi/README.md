@@ -1,5 +1,7 @@
 # Phase 6 — Streamlit & Plotly Analytics Dashboard
 
+**Live App:** https://studentmentalhealthanalysis-as9rpghu9avpq5k3rdhr9y.streamlit.app
+
 An interactive **Python + Streamlit + Plotly** analytics dashboard built on the verified outputs of **Student Mental Health Analysis Using MySQL** (`student_mental_health_db`, `n = 101` respondents).
 
 ---
