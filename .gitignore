@@ -19,5 +19,20 @@ desktop.ini
 # Environment & Local Credentials (never commit secrets)
 .env
 .env.local
+.env.*.local
 *.cnf
 my.ini
+
+# Python & Streamlit
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node.js & Frontend Builds
+node_modules/
+dist/
+
+# Database Dumps
+*.sql.bak
+*.dump
